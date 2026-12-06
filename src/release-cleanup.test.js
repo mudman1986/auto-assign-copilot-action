@@ -82,7 +82,7 @@ describe('Release Cleanup', () => {
       return date.toISOString()
     }
 
-    test('should keep all releases less than 1 month old', () => {
+    test('should keep all releases less than 6 months old', () => {
       const releases = [
         createRelease('v3.1.0', monthsAgo(0.5)),
         createRelease('v3.0.9', monthsAgo(0.3)),
@@ -104,8 +104,8 @@ describe('Release Cleanup', () => {
         createRelease('v5.0.0', monthsAgo(2)),
         createRelease('v4.0.0', monthsAgo(3)),
         createRelease('v3.0.0', monthsAgo(4)),
-        createRelease('v2.0.0', monthsAgo(5)),
-        createRelease('v1.0.0', monthsAgo(6))
+        createRelease('v2.0.0', monthsAgo(7)),
+        createRelease('v1.0.0', monthsAgo(8))
       ]
 
       const toKeep = filterReleasesToKeep(releases)
@@ -146,8 +146,8 @@ describe('Release Cleanup', () => {
         createRelease('v2.5.0', monthsAgo(3)),
         createRelease('v2.4.0', monthsAgo(4)),
         createRelease('v2.3.0', monthsAgo(5)),
-        createRelease('v2.2.0', monthsAgo(6)),
-        createRelease('v2.1.0', monthsAgo(7))
+        createRelease('v2.2.0', monthsAgo(7)),
+        createRelease('v2.1.0', monthsAgo(8))
       ]
 
       const toKeep = filterReleasesToKeep(releases)
@@ -166,7 +166,7 @@ describe('Release Cleanup', () => {
         createRelease('v2.0.0', monthsAgo(3)),
         createRelease('v1.9.9', monthsAgo(4)),
         createRelease('v1.8.0', monthsAgo(5)),
-        createRelease('v1.7.0', monthsAgo(6))
+        createRelease('v1.7.0', monthsAgo(7))
       ]
 
       const toKeep = filterReleasesToKeep(releases)
@@ -192,7 +192,7 @@ describe('Release Cleanup', () => {
         createRelease('v2.2.0', monthsAgo(7)),
         createRelease('v1.9.9', monthsAgo(4)),
         createRelease('v1.8.0', monthsAgo(5)),
-        createRelease('v1.7.0', monthsAgo(6)),
+        createRelease('v1.7.0', monthsAgo(7)),
         createRelease('v0.1.0', monthsAgo(11))
       ]
 
@@ -299,7 +299,7 @@ describe('Release Cleanup', () => {
 
     test('should protect recent releases even if they would otherwise be deleted', () => {
       const releases = [
-        createRelease('v10.0.0', monthsAgo(0.5)), // Recent, but would be deleted by major limit
+        createRelease('v10.0.0', monthsAgo(5)), // Recent, but would be deleted by major limit
         createRelease('v9.0.0', monthsAgo(2)),
         createRelease('v8.0.0', monthsAgo(3)),
         createRelease('v7.0.0', monthsAgo(4)),
@@ -311,7 +311,7 @@ describe('Release Cleanup', () => {
       const tags = toKeep.map(r => r.tag_name)
 
       // v10.0.0 should be kept even though we have 3+ majors,
-      // because it's less than a month old
+      // because it's less than 6 months old
       expect(tags).toContain('v10.0.0')
     })
   })
