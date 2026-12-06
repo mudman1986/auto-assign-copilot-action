@@ -59,7 +59,7 @@ function isOlderThanMonths (dateString, months) {
  * - Keep 5 releases of the latest major (no age limit)
  * - Keep 3 releases of the second to last major (removed if older than 6 months)
  * - Keep 2 releases of the third to last major (removed if older than 6 months)
- * - Don't remove any release less than a month old
+ * - Don't remove any release less than 6 months old
  *
  * @param {Array} releases - Array of release objects with tag_name and published_at
  * @returns {Array} - Filtered array of releases to keep
@@ -98,7 +98,7 @@ function filterReleasesToKeep (releases) {
   const releasesToKeep = new Set()
 
   parsedReleases.forEach(release => {
-    if (!isOlderThanMonths(release.published_at, 1)) {
+    if (!isOlderThanMonths(release.published_at, 6)) {
       releasesToKeep.add(release.tag_name)
     }
   })

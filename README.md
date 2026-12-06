@@ -534,7 +534,7 @@ Old releases are automatically cleaned up to maintain a manageable release histo
 - Latest major: Keep 5 releases
 - 2nd major: Keep 3 releases (removed after 6 months)
 - 3rd major: Keep 2 releases (removed after 6 months)
-- Releases less than 1 month old are never deleted
+- Releases less than 6 months old are never deleted
 
 ---
 
